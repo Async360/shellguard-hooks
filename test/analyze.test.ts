@@ -3,7 +3,9 @@
  *
  * Run via Node's built-in test runner (`node --test`) against the compiled
  * output (see package.json's "test" script: it builds first, then runs
- * `node --test "dist/test/**\/*.test.js"`). We use `node --test` rather than an extra test
+ * `node --test dist/test/*.test.js`, with the glob expanded by the shell so
+ * it behaves the same across Node 18/20/22). We use `node --test` rather
+ * than an extra test
  * framework dependency (Jest/Vitest/etc.) to keep the project's runtime and
  * dev dependency footprint at zero, per the project's "zero/minimal
  * dependencies" goal — Node 18+ ships a built-in, TAP-compatible test runner
