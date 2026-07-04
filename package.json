@@ -1,0 +1,49 @@
+{
+  "name": "shellguard-hooks",
+  "version": "0.1.0",
+  "description": "Pre-execution heuristic guard that screens shell commands proposed by AI coding agents for obfuscated/risky patterns before they run.",
+  "license": "MIT",
+  "author": "Async360",
+  "type": "module",
+  "bin": {
+    "shellguard-hooks": "./dist/src/cli.js"
+  },
+  "main": "./dist/src/analyze.js",
+  "types": "./dist/src/analyze.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/analyze.d.ts",
+      "import": "./dist/src/analyze.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "node --test \"dist/test/**/*.test.js\"",
+    "prepare": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Async360/shellguard-hooks.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "security",
+    "ai-agents",
+    "claude-code",
+    "hooks",
+    "shell",
+    "defensive-security"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "typescript": "^6.0.3"
+  }
+}
